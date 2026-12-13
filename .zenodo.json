@@ -1,0 +1,68 @@
+{
+  "title": "Selective Conformal Risk Control and Estimated-Censoring Survival Bounds in Lean 4",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0) formalization of 16 comparator-checked theorems for finite-law selective conformal risk control, discrete set-preserving p-to-e calibration, inverse-probability-of-censoring-weighted (IPCW) survival analysis with estimated censoring propensities, and finite-tree online optional stopping (SafeSurv-SCRC). As primary contributions, we formally separate two finite-sample estimated-censoring transfer regimes under arbitrary estimator dependence on censoring and outcomes: an ordinary failure probability bound avg P A <= delta incurs the positivity-inflated penalty B * (delta / c) (estimated_censoring_finite_sample_bound), whereas a latent-measurable failure envelope (latent_failure_bound) or a (D/G)-weighted conditional failure budget among accepted cases (joint_selective_censored_risk_bound) achieves the sharp penalty B * delta; an accompanying exact rational counterexample in deliverable/test_conformal_survival.py demonstrates why the B * delta penalty fails without the additional measurability or weighting assumption. We also certify a concrete 5-atom existential separation witness (safesurv_dominates_naive_baselines) where threshold b = 5 satisfies marginal risk 1/5 and observed-only conditional risk 1/5 yet suffers true accepted risk 2/5, while the SafeSurv-certified threshold b = 3 achieves true accepted risk 1/10 <= 1/5. Supporting theorems cover selective e-risk envelopes and extremal selection-bias sharpness, discrete grid p-to-e calibration with unique step-calibrator Pareto optimality and two-threshold impossibility, exact finite IPCW identity and lower survival control, antitone abstention-risk tradeoff monotonicity, and finite binary-tree optional stopping. All theorems concern finite probability laws; the accompanying Python benchmark is strictly synthetic with no human data or clinical validation claimed.",
+  "creators": [
+    {
+      "name": "Kocupyr, Romain"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Mathlib",
+    "Palomar Registry",
+    "stat.ME",
+    "stat.ML",
+    "cs.LG",
+    "62G15",
+    "62N01",
+    "62L10"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.1214/20-AOS2020",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://arxiv.org/abs/2208.02814",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1093/jrsssb/qkac004",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://openreview.net/forum?id=JQtuCumAFD",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://arxiv.org/abs/2503.13050",
+      "relation": "cites"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://arxiv.org/abs/2512.12844",
+      "relation": "cites"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/RoaminS/conformal-survival-abstention-lean4/blob/main/paper/PAPER_NOTE.pdf",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-workingpaper"
+    }
+  ],
+  "notes": "Lean toolchain: leanprover/lean4:v4.36.0. Comparator-verified declarations: 16."
+}

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ConformalSurvival.selective_conformal_erisk_control",
+    "ConformalSurvival.selection_inflation",
+    "ConformalSurvival.naive_selection_bias_sharpness",
+    "ConformalSurvival.superuniform_calibration",
+    "ConformalSurvival.set_preserving_calibrator_admissibility",
+    "ConformalSurvival.calibrator_pareto_dominance",
+    "ConformalSurvival.two_threshold_impossibility",
+    "ConformalSurvival.ipcw_censored_survival_validity",
+    "ConformalSurvival.lower_survival_control",
+    "ConformalSurvival.estimated_censoring_finite_sample_bound",
+    "ConformalSurvival.latent_failure_bound",
+    "ConformalSurvival.joint_selective_censored_risk_bound",
+    "ConformalSurvival.abstention_risk_tradeoff_monotonicity",
+    "ConformalSurvival.online_selective_survival_anytime",
+    "ConformalSurvival.survival_factor_valid",
+    "ConformalSurvival.safesurv_dominates_naive_baselines"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

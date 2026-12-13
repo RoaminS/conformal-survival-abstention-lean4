@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Selective Conformal Risk Control and Estimated-Censoring Survival Bounds in Lean 4"
+  description: >-
+    Self-contained Lean 4 (v4.36.0) formalization of 16 comparator-checked theorems for
+    finite-law selective conformal risk control, discrete set-preserving p-to-e calibration,
+    inverse-probability-of-censoring-weighted (IPCW) survival analysis with estimated censoring
+    propensities, and finite-tree online optional stopping (SafeSurv-SCRC). As primary
+    contributions, we formally separate two finite-sample estimated-censoring transfer regimes
+    under arbitrary estimator dependence on censoring and outcomes: an ordinary failure
+    probability bound avg P A <= delta incurs the positivity-inflated penalty B * (delta / c)
+    (estimated_censoring_finite_sample_bound), whereas a latent-measurable failure envelope
+    (latent_failure_bound) or a (D/G)-weighted conditional failure budget among accepted cases
+    (joint_selective_censored_risk_bound) achieves the sharp penalty B * delta; an accompanying
+    exact rational counterexample in deliverable/test_conformal_survival.py demonstrates why
+    the B * delta penalty fails without the additional measurability or weighting assumption.
+    We also certify a concrete 5-atom existential separation witness
+    (safesurv_dominates_naive_baselines) where threshold b = 5 satisfies marginal risk 1/5 and
+    observed-only conditional risk 1/5 yet suffers true accepted risk 2/5, while the
+    SafeSurv-certified threshold b = 3 achieves true accepted risk 1/10 <= 1/5. Supporting
+    theorems cover selective e-risk envelopes and extremal selection-bias sharpness, discrete
+    grid p-to-e calibration with unique step-calibrator Pareto optimality and two-threshold
+    impossibility, exact finite IPCW identity and lower survival control, antitone
+    abstention-risk tradeoff monotonicity, and finite binary-tree optional stopping. All
+    theorems concern finite probability laws; the accompanying Python benchmark is strictly
+    synthetic with no human data or clinical validation claimed.
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["stat.ME", "stat.ML", "cs.LG"]
+  msc2020: ["62G15", "62N01", "62L10"]
+
+sources:
+  - title: "E-values: Calibration, combination and applications"
+    authors: ["Vladimir Vovk", "Ruodu Wang"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1214/20-AOS2020"
+  - title: "Conformal Risk Control"
+    authors: ["Anastasios N. Angelopoulos", "Stephen Bates", "Adam Fisch", "Lihua Lei", "Tal Schuster"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://arxiv.org/abs/2208.02814"
+  - title: "Conformalized Survival Analysis"
+    authors: ["Emmanuel J. Candes", "Lihua Lei", "Zhimei Ren"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1093/jrsssb/qkac004"
+  - title: "Conformalized Survival Analysis for General Right-Censored Data"
+    authors: ["Hen Davidov", "Shai Feldman", "Gil Shamai", "Ron Kimmel", "Yaniv Romano"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://openreview.net/forum?id=JQtuCumAFD"
+  - title: "E-Values Expand the Scope of Conformal Prediction"
+    authors: ["Etienne Gauthier", "Francis Bach", "Michael I. Jordan"]
+    type: "preprint"
+    relationship: "background"
+    identifier: "https://arxiv.org/abs/2503.13050"
+  - title: "Selective Conformal Risk Control"
+    authors: ["Yunpeng Xu", "Wenge Guo", "Zhi Wei"]
+    type: "preprint"
+    relationship: "background"
+    identifier: "https://arxiv.org/abs/2512.12844"
+  - title: "Selective Conformal Risk Control and Estimated-Censoring Survival Bounds in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)"
+    authors: ["Romain Kocupyr"]
+    type: "paper"
+    relationship: "formalizes"
+    identifier: "https://github.com/RoaminS/conformal-survival-abstention-lean4/blob/main/paper/PAPER_NOTE.pdf"
+    license: "Apache-2.0"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity + Astra (Codex) + formal-ag-forge + lean-colab-mcp"
+      models:
+        - "Codex"
+        - "Gemini"
+  tool_setup: >-
+    Problem formulation, autonomous proof construction in Lean 4 v4.36.0 / Mathlib fc4f59e5,
+    standalone exact-rational verification and 27-mutation testing in Python, independent
+    adversarial auditing, and comparator validation directed by Romain Kocupyr using Codex
+    (Astra) and Antigravity (Gemini).
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies 16 comparator declarations in Lean 4 v4.36.0 (Challenge.lean / Solution.lean)
+    under namespace ConformalSurvival: selective_conformal_erisk_control, selection_inflation,
+    naive_selection_bias_sharpness, superuniform_calibration,
+    set_preserving_calibrator_admissibility, calibrator_pareto_dominance,
+    two_threshold_impossibility, ipcw_censored_survival_validity, lower_survival_control,
+    estimated_censoring_finite_sample_bound, latent_failure_bound,
+    joint_selective_censored_risk_bound, abstention_risk_tradeoff_monotonicity,
+    online_selective_survival_anytime, survival_factor_valid, and
+    safesurv_dominates_naive_baselines. All Lean theorems hold over arbitrary finite probability
+    laws; the primary contributions are the finite-sample estimated-censoring transfer bounds
+    distinguishing B * delta / c vs. B * delta penalties, their selective e-envelope unification,
+    and the 5-atom separation witness, while selective envelopes, discrete grid calibration,
+    exact IPCW identity, tail monotonicity, and finite-tree optional stopping serve as
+    supporting results. Neither predictor training, i.i.d. pilot Chebyshev calibration, general
+    Kaplan-Meier/Cox convergence, nor the Python scripts are certified by the Lean kernel.
+    Zero sorry_count and empty axioms refer specifically to the checked proof modules
+    (Solution.lean, ConformalSurvival.lean, ConformalSurvival/*.lean); Challenge.lean
+    intentionally contains 16 deliberate sorry placeholders as the Palomar audit surface.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

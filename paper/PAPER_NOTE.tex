@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+\sloppy
+
+\title{\textbf{Selective Conformal Risk Control and Estimated-Censoring Survival Bounds in Lean 4}}
+\author{Romain Kocupyr\\
+\texttt{rkocupyr@gmail.com}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained Lean~4 (\texttt{v4.36.0}, Mathlib \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) formalization of 16 comparator-checked theorems (\texttt{ConformalSurvival.*}, \texttt{SafeSurv-SCRC}) for finite-law selective conformal risk control, discrete set-preserving $p$-to-$e$ calibration, inverse-probability-of-censoring-weighted (IPCW) survival analysis with estimated censoring propensities, and finite-tree online optional stopping. As primary contributions, we formally separate two finite-sample estimated-censoring transfer regimes when the censoring estimator $H > 0$ may depend arbitrarily on observed events and outcomes: an ordinary failure probability bound $\mathbb{E}[A] \le \delta$ yields the positivity-inflated penalty $B\delta / c$ (\texttt{estimated\_\allowbreak censoring\_\allowbreak finite\_\allowbreak sample\_\allowbreak bound}), whereas a latent-measurable failure envelope (\texttt{latent\_\allowbreak failure\_\allowbreak bound}) or a $(D/G)$-weighted conditional failure budget on accepted cases (\texttt{joint\_\allowbreak selective\_\allowbreak censored\_\allowbreak risk\_\allowbreak bound}) yields the sharper penalty $B\delta$; an exact rational counterexample verifies why $B\delta$ fails in general without this additional structure. We further certify a 5-atom existential separation witness (\texttt{safesurv\_\allowbreak dominates\_\allowbreak naive\_\allowbreak baselines}) showing marginal and observed-only conditional risk $1/5$ alongside true accepted risk $2/5$ at threshold $b = 5$, contrasted with true accepted risk $1/10 \le 1/5$ at the certified conservative threshold $b = 3$. Twelve supporting theorems establish selective e-risk envelopes and extremal selection-bias sharpness, discrete grid $p$-to-$e$ calibration with unique step-calibrator Pareto optimality and two-threshold impossibility, exact finite IPCW identity and lower survival control, antitone abstention-risk tradeoff monotonicity, and finite binary-tree optional stopping. Zero \texttt{sorry} and strictly standard axioms hold in all proof modules. All Lean results concern finite probability laws; the accompanying Python benchmark is strictly synthetic with no human data or clinical validation claimed.
+\end{abstract}
+
+\section{Toolchain, Background, and Formal Architecture}
+
+The formalization is pinned to \texttt{leanprover/lean4:v4.36.0} and Mathlib \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, verified via \texttt{lake comparator {-}{-}config comparator.json} on \texttt{Challenge.lean} (234 lines, 11,051 bytes; 16 deliberate \texttt{sorry} audit placeholders) and \texttt{Solution.lean}. All 16 comparator declarations depend exclusively on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+Motivating background literature comprises Vovk and Wang (2021, \emph{Ann.\ Statist.}, continuous $p$-to-$e$ calibration), Angelopoulos, Bates, Fisch, Lei, and Schuster (ICLR 2024, monotone conformal risk control), Cand\`es, Lei, and Ren (JRSS~B 2023, Type-I conformalized survival analysis), Davidov, Feldman, Shamai, Kimmel, and Romano (ICLR 2025, general right-censored survival bounds), Gauthier, Bach, and Jordan (2025, \texttt{arXiv:2503.13050}, conformal e-prediction), and Xu, Guo, and Wei (2025, \texttt{arXiv:2512.12844}, selective conformal risk control). Rather than reproducing those asymptotic or continuous-measure frameworks in full, this repository formalizes exact finite-law implications and distinguishes its primary estimated-censoring transfer, selective unification, and existential separation witness from the twelve supporting structural lemmas summarized in Table~\ref{tab:decls}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{5.8cm}p{1.6cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+\# & Lean Declaration (\texttt{ConformalSurvival.*}) & Module & Certified Result \& Role \\
+\midrule
+1 & \texttt{estimated\_\allowbreak censoring\_\allowbreak finite\_\allowbreak sample\_\allowbreak bound}, \texttt{latent\_\allowbreak failure\_\allowbreak bound} & \texttt{Censoring} & \textbf{Primary}: finite-sample IPCW transfer under estimated $H>0$; separates $B\delta/c$ (general event $A$) vs.\ $B\delta$ (latent envelope $\mathrm{bad}\circ z$) \\
+2 & \texttt{joint\_\allowbreak selective\_\allowbreak censored\_\allowbreak risk\_\allowbreak bound} & \texttt{Censoring} & \textbf{Primary}: unifies binary selection $S(z)$, selective e-envelope $r E$, estimated $H$, and $(D/G)$-weighted failure budget $\delta$ to certify $\operatorname{risk}\le a$ when $r/q+B\delta\le a$ \\
+3 & \texttt{safesurv\_\allowbreak dominates\_\allowbreak naive\_\allowbreak baselines} & \texttt{Example} & \textbf{Primary}: 5-atom existential separation witness ($b=5$: marginal $1/5$, observed-only $1/5$, true accepted $2/5$; $b=3$: true accepted $1/10\le 1/5$) \\
+4 & \texttt{selective\_\allowbreak conformal\_\allowbreak erisk\_\allowbreak control}, \texttt{selection\_\allowbreak inflation}, \texttt{naive\_\allowbreak selection\_\allowbreak bias\_\allowbreak sharpness} & \texttt{Selection} & \emph{Support}: selective e-envelope $\operatorname{risk}\le a$; universal $\min(1,a/p)$ inflation bound and 4-atom extremal attainment for $a,p\in(0,1)$ \\
+5 & \texttt{superuniform\_\allowbreak calibration}, \texttt{set\_\allowbreak preserving\_\allowbreak calibrator\_\allowbreak admissibility}, \texttt{calibrator\_\allowbreak pareto\_\allowbreak dominance}, \texttt{two\_\allowbreak threshold\_\allowbreak impossibility} & \texttt{GridProof} & \emph{Support}: discrete grid $p$-to-$e$ transfer, strict tail cutoff $t\le a$, unique step optimizer \texttt{stepE a} on $U$, and impossibility of hitting two distinct grid targets \\
+6 & \texttt{ipcw\_\allowbreak censored\_\allowbreak survival\_\allowbreak validity}, \texttt{lower\_\allowbreak survival\_\allowbreak control} & \texttt{Censoring} & \emph{Support}: exact finite IPCW identity $\mathbb{E}[DF/G]=\mathbb{E}[F]$ and transfer to strict lower-bound violations $T<b$ with event ties $T\le C$ retained \\
+7 & \texttt{abstention\_\allowbreak risk\_\allowbreak tradeoff\_\allowbreak monotonicity}, \texttt{survival\_\allowbreak factor\_\allowbreak valid}, \texttt{online\_\allowbreak selective\_\allowbreak survival\_\allowbreak anytime} & \texttt{Online} & \emph{Support}: antitone upper-tail regressions lower both risk and mean width at fixed rules; fair one-step IPCW factor; alert probability $\le ak$ on finite \texttt{OnlineSurvTree} \\
+\bottomrule
+\end{tabular}
+\caption{All 16 comparator declarations in \texttt{ConformalSurvival} (\texttt{Challenge.lean} / \texttt{comparator.json}).}
+\label{tab:decls}
+\end{table}
+
+\section{Sharpness of the Estimated-Censoring Penalty}
+
+Under \texttt{Census P z D G c} ($0 < c \le G(z) \le 1$, $\mathbb{E}[D h(z)] = \mathbb{E}[G(z) h(z)]$ for every latent test function $h$) and \texttt{ApproxG (G o z) H A q} ($q \in (0, 1]$, $H > 0$, $A_i = 0 \Rightarrow q H_i \le G(z_i)$), splitting $I_G(L) = D L / G$ on $A = 0$ and $A = 1$ yields the exact finite-law inequality
+\[
+\mathbb{E}[L(z)] \;\le\; \frac{\mathbb{E}[D L(z)/H]}{q} + B\,\mathbb{E}\!\left[\frac{D A}{G(z)}\right].
+\]
+When $A$ factors through the latent state $z$, coarsening equates $\mathbb{E}[DA/G(z)] = \mathbb{E}[A] \le \delta$, giving the penalty $B\delta$ (\texttt{latent\_\allowbreak failure\_\allowbreak bound}). When $A$ may depend on the observation indicator $D$, only $\mathbb{E}[DA/G(z)] \le \mathbb{E}[A]/c \le \delta/c$ holds in general (\texttt{estimated\_\allowbreak censoring\_\allowbreak finite\_\allowbreak sample\_\allowbreak bound}). Indeed, setting $L = B = q = 1$, $G = 1/5$, $H = 1$ when $D = 1$, and $H = G$ when $D = 0$ yields $\mathbb{E}[DL/H] = 1/5$ and $\delta = \mathbb{E}[A] = 1/5$, while $\mathbb{E}[L] = 1 > 2/5 = 1/5 + B\delta$ (verified in exact \texttt{Fraction} arithmetic in \texttt{deliverable/\allowbreak test\_\allowbreak conformal\_\allowbreak survival.py}). This distinction clarifies why general Kaplan--Meier or Cox propensity estimation cannot drop the $1/c$ factor without a latent-measurable failure envelope or a $(D/G)$-weighted conditional failure bound.
+
+\section{Scope Limits and Synthetic Oncology Illustration}
+
+Neither predictor training, i.i.d.\ split exchangeability, Chebyshev pilot margins, nor the Python scripts are certified by Lean. Standalone exact-rational checks in \texttt{deliverable/\allowbreak test\_\allowbreak conformal\_\allowbreak survival.py} pass 6/6 test groups and reject 27/27 adversarial mutations. Table~\ref{tab:sim} reports the reproducible synthetic stratified illustration from \texttt{deliverable/\allowbreak benchmark\_\allowbreak oncology\_\allowbreak survival.py} (\texttt{seed = 193}, target $\alpha = 1/5$, $\delta = 1/50$, $50{,}000$ pilot cases per accepted stratum, $10{,}000$ calibration and $10{,}000$ test cases with $6{,}594$ accepted and $2{,}602$ censored among accepted). The generating CDF of stratum~0 at $7$ was adjusted from $38\%$ to $33\%$ after an initial check so that all three rules choose distinct thresholds; the plug-in rule also satisfies the $20\%$ target on this synthetic instance. No human observations or clinical validation are claimed.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Lower Bound & Test Errors (of 6,594) & Population Risk \\
+\midrule
+Naive (censored as event-free) & 13 & 2,062 & 31.5\% \\
+IPCW plug-in & 10 & 1,236 & 19.0\% \\
+SafeSurv-SCRC (pilot-adjusted) & 7 & 766 & 12.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Reproducible synthetic stratified survival illustration (\texttt{deliverable/\allowbreak benchmark\_\allowbreak oncology\_\allowbreak survival.py}, \texttt{seed = 193}, target $\alpha = 20\%$, $\delta = 2\%$; synthetic data only, no human observations).}
+\label{tab:sim}
+\end{table}
+
+\end{document}

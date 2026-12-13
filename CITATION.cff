@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use or cite this Lean 4 formalization, please cite it using the metadata
+  below.
+type: software
+title: Selective Conformal Risk Control and Estimated-Censoring Survival Bounds in
+  Lean 4
+authors:
+- family-names: Kocupyr
+  given-names: Romain
+license: Apache-2.0
+date-released: '2026-12-13'
+keywords:
+- Lean 4
+- formal verification
+- Mathlib
+- Palomar Registry
+- stat.ME
+- stat.ML
+- cs.LG
+- 62G15
+- 62N01
+- 62L10
+version: v1.0.0
+repository-code: https://github.com/RoaminS/conformal-survival-abstention-lean4
+url: https://github.com/RoaminS/conformal-survival-abstention-lean4
